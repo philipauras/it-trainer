@@ -2,6 +2,10 @@
 
 Entscheidungen und Änderungen (für Philip kurz erklärt). Neueste oben. Was Nutzer in der App sehen: `content/neuigkeiten.md`.
 
+## 1.8.1 – 02.12.2026 (Icon-Schrift dünner, Philips Wahl)
+- **Icon:** Schnitt SemiBold statt Black („drei Stufen dünner“), Größe und Lage unverändert. Entwürfe 800/700/600 in
+  `/workspace/entwuerfe/it-trainer-icon/schrift-duenner`. bim-trainer bekommt denselben Schnitt.
+
 ## 1.8.0 – 02.12.2026 (Icon „IT“ in Schrift, Philips Wahl aus 3 Entwürfen)
 - **Icon:** nur „IT“ in Weiß, Barlow Semi Condensed Black (freie DIN-Verwandte statt PF DIN Text wie bei Omer Arbel),
   unten links auf Petrol #0b6e8a (Akzentfarbe). Entwurf „C · Petrol Ecke“ (`/workspace/entwuerfe/it-trainer-icon/schrift-it`).

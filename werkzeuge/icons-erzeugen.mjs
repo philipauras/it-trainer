@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Erzeugt die App-Icons: nur „IT“ in Weiß, extrem fett, unten links auf einfarbigem Petrol (Philip, 02.12.2026:
+// Erzeugt die App-Icons: nur „IT“ in Weiß, Schnitt SemiBold (Philip 02.12.2026: Black war zu fett, „drei Stufen dünner“), unten links auf einfarbigem Petrol (Philip, 02.12.2026:
 // Entwurf „C · Petrol Ecke“, /workspace/entwuerfe/it-trainer-icon/schrift-it). Stil wie Omer Arbel (PF DIN Text ist
-// kostenpflichtig → Barlow Semi Condensed Black, freie DIN-Verwandte). Gleicher Stil im bim-trainer („BIM“).
+// kostenpflichtig → Barlow Semi Condensed, freie DIN-Verwandte). Gleicher Stil im bim-trainer („BIM“).
 // Verlauf: Rauchglas-Linse → Ellipsen-Kugel gelb-lila (1.7.x) → Schrift „IT“ (1.8.0).
 // Die Buchstaben werden als Pfade ins SVG geschrieben → das Icon braucht keine installierte Schrift.
 // Werkzeuge liegen dauerhaft außerhalb des Projekts in /workspace/werkzeuge (resvg, opentype, schriften):
@@ -21,7 +21,7 @@ const ordner = process.env.RESVG_ORDNER;
 if (!ordner) { console.error('✗ RESVG_ORDNER fehlt (siehe Kopf dieser Datei)'); process.exit(1); }
 const opentype = createRequire(join(WERKZEUGE, 'opentype', 'package.json'))('opentype.js');
 const { Resvg } = createRequire(join(ordner, 'package.json'))('@resvg/resvg-js');
-const schrift = opentype.loadSync(join(WERKZEUGE, 'schriften', 'BarlowSemiCondensed-Black.ttf'));
+const schrift = opentype.loadSync(join(WERKZEUGE, 'schriften', 'BarlowSemiCondensed-SemiBold.ttf'));
 
 const TEXT = 'IT';
 const HINTERGRUND = '#0b6e8a';   // Petrol = Akzentfarbe der App (config.json, hell)
