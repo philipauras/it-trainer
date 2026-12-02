@@ -1,55 +1,53 @@
 #!/usr/bin/env node
-// Erzeugt die App-Icons: eine abstrakte Kugel aus flachen, übereinanderliegenden Ellipsen – keine Verläufe, keine Linien.
-// Vier Schichten, innen hell und gelb, außen dunkel und lila (Philip, 27.11.2026: Entwurf „1 · vier Streifen“,
-// /workspace/entwuerfe/it-trainer-icon/gelb-lila). Gelb, Orange, Rot = Schicht-Farben Strom, Transistor, Logik aus
-// config.json (nach dem alten Apple-Regenbogen); das dunkle Lila außen steht nur hier.
-// Verlauf: Rauchglas-Linse (26.11.) → graue Ellipsen (…/ellipsen) → bunte Schichten (…/farbig) → gelb-lila (1.7.0).
-// Aufbau: Lila als volle, quadratische Hintergrundfläche (ohne Sichel/Leuchten, Philip 27.11.2026: 1.7.1) · darauf
-// Rot, Orange, Gelb als Ellipsen, Schritt für Schritt kleiner und zum Licht (oben links) verschoben – ergibt die Kugelform.
-// resvg ist keine Projektabhängigkeit; es liegt dauerhaft in /workspace/werkzeuge/resvg:
+// Erzeugt die App-Icons: nur „IT“ in Weiß, extrem fett, unten links auf einfarbigem Petrol (Philip, 02.12.2026:
+// Entwurf „C · Petrol Ecke“, /workspace/entwuerfe/it-trainer-icon/schrift-it). Stil wie Omer Arbel (PF DIN Text ist
+// kostenpflichtig → Barlow Semi Condensed Black, freie DIN-Verwandte). Gleicher Stil im bim-trainer („BIM“).
+// Verlauf: Rauchglas-Linse → Ellipsen-Kugel gelb-lila (1.7.x) → Schrift „IT“ (1.8.0).
+// Die Buchstaben werden als Pfade ins SVG geschrieben → das Icon braucht keine installierte Schrift.
+// Werkzeuge liegen dauerhaft außerhalb des Projekts in /workspace/werkzeuge (resvg, opentype, schriften):
 //   RESVG_ORDNER=/workspace/werkzeuge/resvg node werkzeuge/icons-erzeugen.mjs
+// Fehlen sie: (cd /workspace/werkzeuge/opentype && npm init -y && npm i opentype.js@1.3.4); Schrift aus github.com/google/fonts (ofl/barlowsemicondensed).
 // Dateien in icons/:
-//   icon.svg, icon-192/-512.png, icon-32.png, icon-180.png   volle lila Fläche, Ellipsen auf 90 % (Favicon, iPhone)
-//   icon-maskable-512.png                                     Android: Ellipsen im sicheren Kreis (80 % Durchmesser)
+//   icon.svg, icon-192/-512.png, icon-32.png, icon-180.png   volle Fläche, „IT“ unten links (Favicon, iPhone)
+//   icon-maskable-512.png                                     Android: „IT“ kleiner und mittig im sicheren Kreis (80 % Durchmesser)
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ZIEL = join(dirname(fileURLToPath(import.meta.url)), '..', 'icons');
-const config = JSON.parse(readFileSync(join(ZIEL, '..', 'config.json'), 'utf8'));
-const schicht = (id) => config.schichten.find((s) => s.id === id).farbe;
-const AUSSEN = '#6e2a78';    // dunkles Lila
-const FARBEN = [AUSSEN, schicht('logik'), schicht('transistor'), schicht('strom')];   // außen → innen
-const SCHRUMPF = 0.8;         // innerste Schicht hat 20 % des Kugelradius
-const LICHT = [-70, -100];    // Verschiebung der obersten Schicht (Richtung oben links), bei Radius 256
-const SICHER = 0.8;           // sichtbarer Kreis bei Android-„maskable“-Icons: 80 % Durchmesser
-const GROESSE = 0.9;          // Ellipsen auf 90 % – mit Luft zum Rand (iPhone, Favicon)
+const WERKZEUGE = process.env.WERKZEUGE_ORDNER || '/workspace/werkzeuge';
+const ordner = process.env.RESVG_ORDNER;
+if (!ordner) { console.error('✗ RESVG_ORDNER fehlt (siehe Kopf dieser Datei)'); process.exit(1); }
+const opentype = createRequire(join(WERKZEUGE, 'opentype', 'package.json'))('opentype.js');
+const { Resvg } = createRequire(join(ordner, 'package.json'))('@resvg/resvg-js');
+const schrift = opentype.loadSync(join(WERKZEUGE, 'schriften', 'BarlowSemiCondensed-Black.ttf'));
 
-const z = (v) => +v.toFixed(1);
+const TEXT = 'IT';
+const HINTERGRUND = '#0b6e8a';   // Petrol = Akzentfarbe der App (config.json, hell)
+const HOEHE = 230;               // Versalhöhe auf der 512er-Fläche
+const LAUF = -6;                 // Buchstaben enger zusammen, damit „IT“ als ein Zeichen wirkt
+const RAND = 56;                 // Abstand unten links
 
-// radius: Größe der gedachten Kugel, in der die Ellipsen liegen (256 = ganze Fläche, Standard 90 %). Hintergrund ist immer die volle Fläche.
-function svgText({ radius = 256 * GROESSE } = {}) {
-  const k = radius / 256;     // Ellipsen mit der Kugel skalieren, Mittelpunkt bleibt 256/256
-  let s = `<rect width="512" height="512" fill="${FARBEN[0]}"/>`;
-  for (let i = 1; i < FARBEN.length; i++) {
-    const t = i / (FARBEN.length - 1);
-    const r = 256 * (1 - SCHRUMPF * t) * k;
-    const cx = z(256 + LICHT[0] * t * k), cy = z(256 + LICHT[1] * t * k);
-    s += `<ellipse cx="${cx}" cy="${cy}" rx="${z(r)}" ry="${z(r * (1 - 0.14 * t))}" transform="rotate(${z(-28 * t)} ${cx} ${cy})"`
-      + ` fill="${FARBEN[i]}"/>`;
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">\n${s}\n</svg>\n`;
+// Text als Pfad; lage 'ecke' = unten links mit RAND, 'mitte' = zentriert (für maskable)
+function svgText({ hoehe = HOEHE, lage = 'ecke' } = {}) {
+  const groesse = hoehe / (schrift.tables.os2.sCapHeight / schrift.unitsPerEm);
+  const setzen = (dx, dy) => {
+    const p = new opentype.Path(); let x = 0;
+    for (const z of TEXT) { const g = schrift.charToGlyph(z); p.extend(g.getPath(x + dx, dy, groesse)); x += g.advanceWidth * groesse / schrift.unitsPerEm + LAUF; }
+    return p;
+  };
+  const b = setzen(0, 0).getBoundingBox();
+  const [dx, dy] = lage === 'mitte' ? [256 - (b.x1 + b.x2) / 2, 256 - (b.y1 + b.y2) / 2] : [RAND - b.x1, 512 - RAND - b.y2];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">\n<rect width="512" height="512" fill="${HINTERGRUND}"/>`
+    + `<path fill="#fff" d="${setzen(dx, dy).toPathData(1)}"/>\n</svg>\n`;
 }
 
 writeFileSync(join(ZIEL, 'icon.svg'), svgText());
-const ordner = process.env.RESVG_ORDNER;
-if (!ordner) { console.error('✗ RESVG_ORDNER fehlt (siehe Kopf dieser Datei) – nur icon.svg erzeugt'); process.exit(1); }
-const { Resvg } = createRequire(join(ordner, 'package.json'))('@resvg/resvg-js');
 const png = (svg, groesse, datei) => writeFileSync(join(ZIEL, datei), new Resvg(svg, { fitTo: { mode: 'width', value: groesse } }).render().asPng());
 png(svgText(), 192, 'icon-192.png');
 png(svgText(), 512, 'icon-512.png');
 png(svgText(), 32, 'icon-32.png');
-png(svgText({ radius: 256 * SICHER }), 512, 'icon-maskable-512.png');
+png(svgText({ hoehe: 170, lage: 'mitte' }), 512, 'icon-maskable-512.png');
 png(svgText(), 180, 'icon-180.png');
 console.log('✓ Icons erzeugt in icons/');

@@ -2,6 +2,12 @@
 
 Entscheidungen und Änderungen (für Philip kurz erklärt). Neueste oben. Was Nutzer in der App sehen: `content/neuigkeiten.md`.
 
+## 1.8.0 – 02.12.2026 (Icon „IT“ in Schrift, Philips Wahl aus 3 Entwürfen)
+- **Icon:** nur „IT“ in Weiß, Barlow Semi Condensed Black (freie DIN-Verwandte statt PF DIN Text wie bei Omer Arbel),
+  unten links auf Petrol #0b6e8a (Akzentfarbe). Entwurf „C · Petrol Ecke“ (`/workspace/entwuerfe/it-trainer-icon/schrift-it`).
+  Android (maskable): „IT“ kleiner und mittig, damit es im sicheren Kreis bleibt. Gleicher Stil kommt in den bim-trainer.
+- Buchstaben stehen als Pfade im SVG; Schrift + opentype.js liegen in `/workspace/werkzeuge` (nicht im Projekt).
+
 ## 1.7.1 – 27.11.2026 (Icon lila Fläche, kein Logo/Name in der App – Philips Wunsch, live erst nach seinem OK)
 - **Icon:** Lila #6e2a78 als volle quadratische Fläche, Sichel entfernt; Rot/Orange/Gelb auf 90 % (Android 80 %).
 - **Startseite:** Kopf mit Logo, „IT“ und Untertitel entfernt (Logo und Name gehören nur zum App-Icon); Info-Karte in den

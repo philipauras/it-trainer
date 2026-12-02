@@ -2,6 +2,9 @@
 
 Erscheint in der App als „Was ist neu“ nach einem Update. Oberster Eintrag = Version aus config.json.
 
+## 1.8.0 – 02.12.2026
+- Neues App-Icon: ein kräftiges weißes „IT“ auf Petrol. Auf dem iPhone erscheint es erst, wenn du die App vom Home-Bildschirm löschst und neu hinzufügst.
+
 ## 1.7.1 – 27.11.2026
 - Ruhigere Startseite: Logo und App-Name stehen nicht mehr oben – es geht direkt mit „Vom Sandkorn zur KI“ los.
 - App-Icon: Das Lila füllt jetzt die ganze Fläche, der helle Schimmer ist weg. Auf dem iPhone die App vom Home-Bildschirm löschen und neu hinzufügen.
