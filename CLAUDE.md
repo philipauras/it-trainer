@@ -36,7 +36,7 @@ wie eine gute Doku, Schichten-Karte „Vom Sandkorn zur KI“. Live: https://it-
 ## Befehle
 - `npm run bauen` · `npm run pruefen` · `npm test` · `npm run oberflaeche` (Browser-Durchlauf lokal, Bilder: `-- --bilder /workspace/tmp/x`)
 - `npm start` → http://127.0.0.1:8080 (nur im Container)
-- Icons: `RESVG_ORDNER=/workspace/werkzeuge/resvg node werkzeuge/icons-erzeugen.mjs` (Stil „IT“ in Schrift, braucht auch `/workspace/werkzeuge/opentype` + `schriften/`)
+- Icons: `RESVG_ORDNER=/workspace/werkzeuge/resvg node werkzeuge/icons-erzeugen.mjs` (Stil: „it“ kleingeschrieben in Inter Tight SemiBold unten links auf Petrol, Philip 03.12.2026 – wie bim/nw; Text in der App bleibt Barlow; braucht auch `/workspace/werkzeuge/opentype` + `schriften/`)
 
 ## Veröffentlichen (ohne OK von Philip – Vereinbarung 26.11.2026)
 1. Branch → committen → `./deploy.sh vorschau` (lädt hoch und prüft die Vorschau automatisch: Dateien/Links, Handy-Screenshots,

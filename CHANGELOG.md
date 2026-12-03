@@ -2,6 +2,11 @@
 
 Entscheidungen und Änderungen (für Philip kurz erklärt). Neueste oben. Was Nutzer in der App sehen: `content/neuigkeiten.md`.
 
+## 1.8.2 – 03.12.2026 (Icon-Schrift Inter Tight, Philips Wahl „B · Index-Ecke“)
+- **Icon:** „it“ kleingeschrieben in Inter Tight SemiBold (neutrale Grotesk) statt Barlow – die DIN-Schrift passte im Icon nicht
+  optimal. Lage unten links, Farbe Petrol bleiben; gleich für bim-trainer und naehrwerk. Text in der App bleibt Barlow.
+  IBM Plex Mono / OCR-A (Vorschau 1.9.0) verworfen. Entwürfe: `/workspace/entwuerfe/schriftwahl-din`.
+
 ## 1.8.1 – 02.12.2026 (Icon-Schrift dünner, Philips Wahl)
 - **Icon:** Schnitt SemiBold statt Black („drei Stufen dünner“), Größe und Lage unverändert. Entwürfe 800/700/600 in
   `/workspace/entwuerfe/it-trainer-icon/schrift-duenner`. bim-trainer bekommt denselben Schnitt.

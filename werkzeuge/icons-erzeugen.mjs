@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+// Stil (Philip, 03.12.2026, Entwurf „B · Index-Ecke“ in /workspace/entwuerfe/schriftwahl-din): Name kleingeschrieben in
+// Inter Tight SemiBold (neutrale Grotesk, gleich dicke Striche), Weiß unten links wie Arbels Werkliste. Gleiche Schriftgröße
+// in allen drei Apps (bim/nw/it): 154 px = 30 % der Kante, Laufweite −0,03 em. Barlow (DIN-artig) bleibt Schrift in der App.
+// Schrift: /workspace/werkzeuge/schriften/InterTight-SemiBold-latin.woff (npm @fontsource/inter-tight, OFL).
+// Früher (bis 1.8.x): „IT“ in Barlow Semi Condensed:
 // Erzeugt die App-Icons: nur „IT“ in Weiß, Schnitt SemiBold (Philip 02.12.2026: Black war zu fett, „drei Stufen dünner“), unten links auf einfarbigem Petrol (Philip, 02.12.2026:
 // Entwurf „C · Petrol Ecke“, /workspace/entwuerfe/it-trainer-icon/schrift-it). Stil wie Omer Arbel (PF DIN Text ist
 // kostenpflichtig → Barlow Semi Condensed, freie DIN-Verwandte). Gleicher Stil im bim-trainer („BIM“).
@@ -21,17 +26,18 @@ const ordner = process.env.RESVG_ORDNER;
 if (!ordner) { console.error('✗ RESVG_ORDNER fehlt (siehe Kopf dieser Datei)'); process.exit(1); }
 const opentype = createRequire(join(WERKZEUGE, 'opentype', 'package.json'))('opentype.js');
 const { Resvg } = createRequire(join(ordner, 'package.json'))('@resvg/resvg-js');
-const schrift = opentype.loadSync(join(WERKZEUGE, 'schriften', 'BarlowSemiCondensed-SemiBold.ttf'));
+const schrift = opentype.loadSync(join(WERKZEUGE, 'schriften', 'InterTight-SemiBold-latin.woff'));
 
-const TEXT = 'IT';
+const TEXT = 'it';
 const HINTERGRUND = '#0b6e8a';   // Petrol = Akzentfarbe der App (config.json, hell)
-const HOEHE = 230;               // Versalhöhe auf der 512er-Fläche
-const LAUF = -6;                 // Buchstaben enger zusammen, damit „IT“ als ein Zeichen wirkt
+const HOEHE = 154;               // Schriftgröße
+//               // Versalhöhe auf der 512er-Fläche
+const LAUF = -4.6;                 // Buchstaben enger zusammen, damit „IT“ als ein Zeichen wirkt
 const RAND = 56;                 // Abstand unten links
 
 // Text als Pfad; lage 'ecke' = unten links mit RAND, 'mitte' = zentriert (für maskable)
 function svgText({ hoehe = HOEHE, lage = 'ecke' } = {}) {
-  const groesse = hoehe / (schrift.tables.os2.sCapHeight / schrift.unitsPerEm);
+  const groesse = hoehe;
   const setzen = (dx, dy) => {
     const p = new opentype.Path(); let x = 0;
     for (const z of TEXT) { const g = schrift.charToGlyph(z); p.extend(g.getPath(x + dx, dy, groesse)); x += g.advanceWidth * groesse / schrift.unitsPerEm + LAUF; }
@@ -48,6 +54,6 @@ const png = (svg, groesse, datei) => writeFileSync(join(ZIEL, datei), new Resvg(
 png(svgText(), 192, 'icon-192.png');
 png(svgText(), 512, 'icon-512.png');
 png(svgText(), 32, 'icon-32.png');
-png(svgText({ hoehe: 170, lage: 'mitte' }), 512, 'icon-maskable-512.png');
+png(svgText({ hoehe: 154, lage: 'mitte' }), 512, 'icon-maskable-512.png');
 png(svgText(), 180, 'icon-180.png');
 console.log('✓ Icons erzeugt in icons/');

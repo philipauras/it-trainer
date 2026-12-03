@@ -2,6 +2,9 @@
 
 Erscheint in der App als „Was ist neu“ nach einem Update. Oberster Eintrag = Version aus config.json.
 
+## 1.8.2 – 03.12.2026
+- App-Icon: „it“ jetzt kleingeschrieben in einer schlichten Grotesk-Schrift. Auf dem iPhone die App vom Home-Bildschirm löschen und neu hinzufügen.
+
 ## 1.8.1 – 02.12.2026
 - App-Icon: Das „IT“ ist jetzt schlanker. Auf dem iPhone die App vom Home-Bildschirm löschen und neu hinzufügen.
 
